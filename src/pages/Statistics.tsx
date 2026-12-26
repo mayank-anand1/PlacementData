@@ -360,34 +360,6 @@ const ctcData = [
           />
         </div>
 
-        {/* Average and Median Package by Domain */}
-        <div className="mt-8 min-w-0 border-2 border-[#00448B] p-4 sm:p-6 md:p-8">
-          <h2 className="mb-2 text-2xl font-bold">Average & Median Package by Domain</h2>
-          <p className="mb-6 text-sm text-gray-600">Weighted by the recorded number of people hired into each role. Roles with multiple domains are counted under each domain listed.</p>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left">
-              <thead>
-                <tr className="border-b-2 border-[#00448B]">
-                  <th className="py-3 pr-4">Domain</th>
-                  <th className="py-3 pr-4">People Hired</th>
-                  <th className="py-3 pr-4">Average Package</th>
-                  <th className="py-3">Median Package</th>
-                </tr>
-              </thead>
-              <tbody>
-                {stats.domainPackageData.map((item) => (
-                  <tr key={item.domain} className="border-b border-gray-200">
-                    <td className="py-3 pr-4 font-semibold">{item.domain}</td>
-                    <td className="py-3 pr-4">{item.peopleHired}</td>
-                    <td className="py-3 pr-4">{(item.average / 100000).toFixed(2)} LPA</td>
-                    <td className="py-3">{(item.median / 100000).toFixed(2)} LPA</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
         {/* Domain Chart */}
         <div className="mt-10 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
           <ChartCard title="Role Listings by Domain">
