@@ -338,7 +338,7 @@ const ctcData = [
           />
 
           <StatCard
-            title="Average Package (Hiring-Weighted)"
+            title="Average Package"
             value={
               stats.averageCTC
                 ? `${(stats.averageCTC / 100000).toFixed(2)} LPA`
@@ -348,7 +348,7 @@ const ctcData = [
           />
 
           <StatCard
-            title="Median Package (Hiring-Weighted)"
+            title="Median Package"
             value={stats.medianCTC ? `${(stats.medianCTC / 100000).toFixed(2)} LPA` : "N/A"}
             icon={<IndianRupee size={28} />}
           />
