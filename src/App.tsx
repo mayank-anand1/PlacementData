@@ -52,11 +52,11 @@ function App() {
 
   return (
     <div
-      className="min-h-screen bg-[#FFFFFF] text-[#000000]"
+      className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FFFFFF] text-[#000000]"
       style={{ fontFamily: "Helvetica, Arial, sans-serif" }}
     >
       {/* Navbar */}
-      <nav className="flex items-center justify-between px-10 py-4 border-b border-[#00448B]">
+      <nav className="flex w-full flex-col items-start gap-4 border-b border-[#00448B] px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between md:px-10">
         <div>
           <h1
             className="font-bold tracking-tight text-[#000000]"
@@ -71,7 +71,7 @@ function App() {
         </div>
 
         {/* Navigation */}
-        <div className="flex items-center gap-8 text-sm">
+        <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 text-sm md:w-auto md:gap-6 lg:gap-8">
           <Link to="/" className="font-medium text-[#000000]">
             Overview
           </Link>
@@ -103,8 +103,8 @@ function App() {
       </nav>
 
       {/* Hero Section */}
-      <main className="max-w-7xl mx-auto px-6 py-8">
-        <section className="relative overflow-hidden rounded-3xl bg-[#00448B] px-8 py-10 lg:px-12 lg:py-12">
+      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 md:py-8">
+        <section className="relative w-full min-w-0 overflow-hidden rounded-3xl bg-[#00448B] px-5 py-7 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
           {/* Dotted Background */}
           <div
             className="absolute inset-0 pointer-events-none"
@@ -152,7 +152,7 @@ function App() {
                 UPES CSE Placement 26–27
               </p>
 
-              <h2 className="text-5xl lg:text-[60px] font-semibold leading-[1.08] tracking-tight text-[#FFFFFF]">
+              <h2 className="break-words text-4xl font-semibold leading-[1.08] tracking-tight text-[#FFFFFF] sm:text-5xl lg:text-[60px]">
                 Your placement
                 <br />
                 season,
@@ -258,7 +258,7 @@ function App() {
       </main>
 
       {/* Placement Highlights */}
-      <section className="max-w-7xl mx-auto px-6 pb-10">
+      <section className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6">
         <div className="mb-6">
           <p className="text-xs tracking-[0.25em] uppercase text-[#00448B] mb-2">
             Placement Season 2026–27
@@ -343,7 +343,7 @@ function App() {
             <p className="text-xs uppercase tracking-[0.2em] text-[#00448B]">Batch Highlights</p>
             <h2 className="mt-2 text-2xl font-bold text-[#000000]">Best Performing Batches</h2>
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-3">
             {["B1–B2 AIML", "B1–B2 Data Science", "B1–B2 Cybersecurity"].map((batch) => (
               <div key={batch} className="rounded-3xl border-2 border-[#00448B] bg-white p-6">
                 <p className="text-xs uppercase tracking-[0.18em] text-[#00448B]">Top Performing Batch</p>
@@ -356,13 +356,13 @@ function App() {
         {/* Overall Average and Median Package */}
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="rounded-3xl border border-[#00448B] bg-white p-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#00448B]">Average Package Overall</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#00448B]">Average Package Overall (Hiring-Weighted)</p>
             <h3 className="mt-4 text-4xl font-bold text-black">
               {averageCTC ? `${(averageCTC / 100000).toFixed(2)} LPA` : "Loading…"}
             </h3>
           </div>
           <div className="rounded-3xl border border-[#00448B] bg-[#00448B] p-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-white">Median Package Overall</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-white">Median Package Overall (Hiring-Weighted)</p>
             <h3 className="mt-4 text-4xl font-bold text-white">
               {medianCTC ? `${(medianCTC / 100000).toFixed(2)} LPA` : "Loading…"}
             </h3>
@@ -371,7 +371,7 @@ function App() {
       </section>
 
       {/* Disclaimer Section */}
-      <footer className="max-w-7xl mx-auto px-6 pb-10">
+      <footer className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6">
         <div className="rounded-2xl border border-[#00448B] bg-[#FFFFFF] p-6 lg:p-8">
           <h3 className="text-lg font-bold text-[#000000] mb-4">
             Disclaimer
