@@ -128,8 +128,9 @@ export default function Statistics() {
     const domainCounts: Record<string, number> = {};
 
     placements.forEach((p) => {
-      domainCounts[p.Domain || "Other"] =
-        (domainCounts[p.Domain || "Other"] || 0) + 1;
+      splitDomains(p.Domain || "Other").forEach((domain) => {
+        domainCounts[domain] = (domainCounts[domain] || 0) + 1;
+      });
     });
 
     const domainData = Object.entries(domainCounts)
