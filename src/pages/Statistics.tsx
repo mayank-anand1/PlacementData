@@ -247,12 +247,12 @@ const ctcData = [
   return (
     <main className="min-h-screen bg-[#FFFFFF] text-[#000000]">
       {/* Navbar */}
-      <nav className="flex items-center justify-between border-b border-[#00448B] px-6 py-5 md:px-10">
+      <nav className="flex w-full flex-col items-start gap-4 border-b border-[#00448B] px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between md:px-10">
         <Link to="/" className="font-bold">
           UPES CSE Placements 2026–27
         </Link>
         
-        <div className="flex items-center gap-6 text-sm">
+        <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 text-sm md:w-auto md:gap-6">
           <Link to="/" className="hover:text-[#00448B]">
             Overview
           </Link>
@@ -264,8 +264,8 @@ const ctcData = [
       </nav>
 
       {/* Disclaimer + Embedded Google Form */}
-      <section className="mx-auto max-w-7xl px-6 pt-8">
-        <div className="border border-[#00448B] bg-gray-50 p-6 md:p-8">
+      <section className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 md:pt-8">
+        <div className="min-w-0 break-words border border-[#00448B] bg-gray-50 p-4 sm:p-6 md:p-8">
   <p className="text-sm leading-relaxed">
     Statistics are collected manually from different placement groups and are incomplete at the moment and will change as new data is added.
     Software Students Hired and the CTC Distribution chart use the recorded
@@ -291,7 +291,7 @@ const ctcData = [
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-12">
+      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-12">
         <Link
           to="/"
           className="mb-8 inline-flex items-center gap-2 text-[#00448B]"
@@ -314,7 +314,7 @@ const ctcData = [
         </p>
 
         {/* Summary Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           <StatCard
             title="Companies"
             value={stats.totalCompanies.toString()}
@@ -338,7 +338,7 @@ const ctcData = [
           />
 
           <StatCard
-            title="Average Package"
+            title="Average Package (Hiring-Weighted)"
             value={
               stats.averageCTC
                 ? `${(stats.averageCTC / 100000).toFixed(2)} LPA`
@@ -348,16 +348,50 @@ const ctcData = [
           />
 
           <StatCard
-            title="Median Package"
+            title="Median Package (Hiring-Weighted)"
             value={stats.medianCTC ? `${(stats.medianCTC / 100000).toFixed(2)} LPA` : "N/A"}
             icon={<IndianRupee size={28} />}
           />
+
+          <StatCard
+            title="Software Students Hired"
+            value={stats.totalStudentsPlaced.toString()}
+            icon={<BriefcaseBusiness size={28} />}
+          />
+        </div>
+
+        {/* Average and Median Package by Domain */}
+        <div className="mt-8 min-w-0 border-2 border-[#00448B] p-4 sm:p-6 md:p-8">
+          <h2 className="mb-2 text-2xl font-bold">Average & Median Package by Domain</h2>
+          <p className="mb-6 text-sm text-gray-600">Weighted by the recorded number of people hired into each role. Roles with multiple domains are counted under each domain listed.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[600px] text-left">
+              <thead>
+                <tr className="border-b-2 border-[#00448B]">
+                  <th className="py-3 pr-4">Domain</th>
+                  <th className="py-3 pr-4">People Hired</th>
+                  <th className="py-3 pr-4">Average Package</th>
+                  <th className="py-3">Median Package</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stats.domainPackageData.map((item) => (
+                  <tr key={item.domain} className="border-b border-gray-200">
+                    <td className="py-3 pr-4 font-semibold">{item.domain}</td>
+                    <td className="py-3 pr-4">{item.peopleHired}</td>
+                    <td className="py-3 pr-4">{(item.average / 100000).toFixed(2)} LPA</td>
+                    <td className="py-3">{(item.median / 100000).toFixed(2)} LPA</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         {/* Domain Chart */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
           <ChartCard title="Role Listings by Domain">
-            <ResponsiveContainer width="100%" height={320}>
+            <ResponsiveContainer width="100%" height={280} minWidth={0}>
               <BarChart data={stats.domainData}>
                 <CartesianGrid stroke="#000000" />
                 <XAxis dataKey="name" hide />
@@ -369,7 +403,7 @@ const ctcData = [
           </ChartCard>
 
           <ChartCard title="Offer Type Distribution">
-            <ResponsiveContainer width="100%" height={320}>
+            <ResponsiveContainer width="100%" height={280} minWidth={0}>
               <PieChart>
                 <Pie
                     data={stats.offerData}
@@ -396,7 +430,7 @@ const ctcData = [
         {/* CTC Chart */}
         <div className="mt-8">
           <ChartCard title="CTC Distribution (tech roles only)">
-            <ResponsiveContainer width="100%" height={320}>
+            <ResponsiveContainer width="100%" height={280} minWidth={0}>
               <BarChart data={stats.ctcData}>
                 <CartesianGrid stroke="#000000" />
                 <XAxis dataKey="range" tick={{ fill: "#000000" }} />
@@ -409,7 +443,7 @@ const ctcData = [
         </div>
 
         {/* Top Companies */}
-        <div className="mt-8 border-2 border-[#00448B] p-6 md:p-8">
+        <div className="mt-8 min-w-0 border-2 border-[#00448B] p-4 sm:p-6 md:p-8">
           <h2 className="mb-6 text-2xl font-bold">
             Companies with Most Role Listings
           </h2>
@@ -454,7 +488,7 @@ function StatCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="border-2 border-[#00448B] p-6">
+    <div className="min-w-0 border-2 border-[#00448B] p-4 sm:p-6">
       <div className="mb-4 text-[#00448B]">{icon}</div>
       <p className="text-sm font-semibold uppercase">{title}</p>
       <p className="mt-3 text-3xl font-extrabold">{value}</p>
@@ -470,9 +504,39 @@ function ChartCard({
   children: ReactNode;
 }) {
   return (
-    <div className="border-2 border-black p-6">
+    <div className="min-w-0 border-2 border-black p-4 sm:p-6">
       <h2 className="mb-6 text-xl font-bold">{title}</h2>
-      {children}
+      <DeferredChart>{children}</DeferredChart>
+    </div>
+  );
+}
+
+function DeferredChart({ children }: { children: ReactNode }) {
+  const [visible, setVisible] = useState(false);
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!element || visible) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [element, visible]);
+
+  return (
+    <div ref={setElement} className="w-full min-w-0">
+      {visible ? children : <div className="h-[280px] w-full animate-pulse rounded-lg bg-gray-100" aria-label="Chart loading" />}
     </div>
   );
 }
