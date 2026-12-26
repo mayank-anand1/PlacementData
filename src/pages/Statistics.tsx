@@ -103,6 +103,21 @@ export default function Statistics() {
       : 0;
     const medianCTC = getWeightedMedian(validCTCs.map((p) => ({ ctc: p.CTC, hires: p.Hiring_Done })));
 
+    // Average internship stipend is weighted by the recorded number of interns hired.
+    const validStipends = placements.filter(
+      (p) => Number.isFinite(p.Stipend) && p.Stipend > 0 && (p.Hiring_Done || 0) > 0
+    );
+    const totalInternsWithStipend = validStipends.reduce(
+      (sum, p) => sum + p.Hiring_Done,
+      0
+    );
+    const averageStipend = totalInternsWithStipend
+      ? validStipends.reduce(
+          (sum, p) => sum + p.Stipend * p.Hiring_Done,
+          0
+        ) / totalInternsWithStipend
+      : 0;
+
     // Domain packages are weighted by the recorded number of hires for each role.
     const domainPackages: Record<string, { ctc: number; hires: number }[]> = {};
     validCTCs.forEach((placement) => {
@@ -227,6 +242,7 @@ const ctcData = [
       highestCTC,
       averageCTC,
       medianCTC,
+      averageStipend,
       domainPackageData,
       domainData,
       offerData,
@@ -314,7 +330,7 @@ const ctcData = [
         </p>
 
         {/* Summary Cards */}
-        <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7">
           <StatCard
             title="Companies"
             value={stats.totalCompanies.toString()}
@@ -357,6 +373,16 @@ const ctcData = [
             title="Software Students Hired"
             value={stats.totalStudentsPlaced.toString()}
             icon={<BriefcaseBusiness size={28} />}
+          />
+
+          <StatCard
+            title="Average Internship Stipend (Hiring-Weighted)"
+            value={
+              stats.averageStipend
+                ? `₹${Math.round(stats.averageStipend).toLocaleString("en-IN")}`
+                : "N/A"
+            }
+            icon={<IndianRupee size={28} />}
           />
         </div>
 
