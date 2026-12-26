@@ -353,12 +353,6 @@ const ctcData = [
             value={stats.medianCTC ? `${(stats.medianCTC / 100000).toFixed(2)} LPA` : "N/A"}
             icon={<IndianRupee size={28} />}
           />
-
-          <StatCard
-            title="Software Students Hired"
-            value={stats.totalStudentsPlaced.toString()}
-            icon={<BriefcaseBusiness size={28} />}
-          />
         </div>
 
         {/* Domain Chart */}
